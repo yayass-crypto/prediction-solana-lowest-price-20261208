@@ -17,6 +17,10 @@ ENTRY_LINE = "$53.60 — SOL breaks its 7-day low of $53.95 as the slide from $7
 
 
 def main() -> None:
+    # Self-gate, mirroring the house gate: UTF-8 text, 1-180 chars, one line.
+    assert 1 <= len(ENTRY_LINE) <= 180, "entry line outside 1-180 chars"
+    assert "\n" not in ENTRY_LINE, "entry line must be a single line"
+    assert ENTRY_LINE.strip(), "entry line must not be only whitespace"
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
